@@ -1,0 +1,10 @@
+api_explorer:
+  version: 1.x
+  css:
+    theme:
+      css/api_explorer.css: {}
+  js:
+    js/api_explorer.js: { attributes: { defer: true } }
+  dependencies:
+    - core/drupal
+    - core/once

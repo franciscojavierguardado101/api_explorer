@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function api_explorer_theme(): array {
+  return [
+    'api_explorer_page' => [
+      'template' => 'api-explorer-page',
+      'variables' => [],
+    ],
+  ];
+}

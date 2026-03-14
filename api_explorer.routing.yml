@@ -1,0 +1,16 @@
+api_explorer.page:
+  path: '/api-explorer'
+  defaults:
+    _controller: '\Drupal\api_explorer\Controller\ApiExplorerController::page'
+    _title: 'API Explorer'
+  requirements:
+    _access: 'TRUE'
+
+api_explorer.fetch:
+  path: '/api-explorer/fetch'
+  defaults:
+    _controller: '\Drupal\api_explorer\Controller\ApiExplorerController::fetch'
+    _title: 'API Explorer Fetch'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]

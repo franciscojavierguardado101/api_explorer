@@ -1,0 +1,123 @@
+{#
+/**
+ * @file
+ * API Explorer page template.
+ */
+#}
+<div class="apx-wrap">
+
+  <header class="apx-header">
+    <div class="apx-header__inner">
+      <div class="apx-header__mark">
+        <span class="apx-header__slash">/</span>
+        <span class="apx-header__title">API Explorer</span>
+      </div>
+      <p class="apx-header__sub">Fetch, inspect, and export data from any endpoint</p>
+    </div>
+  </header>
+
+  <main class="apx-main">
+
+    <section class="apx-panel">
+
+      <div class="apx-row apx-row--method">
+        <label class="apx-label">Method</label>
+        <div class="apx-method-tabs" id="apx-method-tabs">
+          <button class="apx-method-tab apx-method-tab--active" data-method="GET">GET</button>
+          <button class="apx-method-tab" data-method="POST">POST</button>
+          <button class="apx-method-tab" data-method="PUT">PUT</button>
+          <button class="apx-method-tab" data-method="DELETE">DELETE</button>
+        </div>
+      </div>
+
+      <div class="apx-row apx-row--url">
+        <label class="apx-label" for="apx-url">Endpoint URL</label>
+        <div class="apx-url-bar">
+          <input
+            id="apx-url"
+            class="apx-input apx-input--url"
+            type="url"
+            placeholder="https://api.example.com/v1/endpoint"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="apx-btn apx-btn--start" id="apx-start">
+            <span class="apx-btn__label">Start</span>
+            <span class="apx-btn__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="apx-row apx-row--headers" id="apx-headers-row">
+        <div class="apx-row__head">
+          <label class="apx-label">Request Headers <span class="apx-label__opt">(optional)</span></label>
+          <button class="apx-link" id="apx-add-header">+ Add header</button>
+        </div>
+        <div class="apx-headers-list" id="apx-headers-list"></div>
+      </div>
+
+      <div class="apx-row apx-row--body" id="apx-body-row" style="display:none">
+        <label class="apx-label" for="apx-body">Request Body <span class="apx-label__opt">(JSON)</span></label>
+        <textarea id="apx-body" class="apx-input apx-input--body" placeholder='{ "key": "value" }' rows="5" spellcheck="false"></textarea>
+      </div>
+
+    </section>
+
+    <div class="apx-status-bar" id="apx-status-bar" style="display:none">
+      <span class="apx-status-bar__badge" id="apx-status-badge"></span>
+      <span class="apx-status-bar__url" id="apx-status-url"></span>
+      <span class="apx-status-bar__time" id="apx-status-time"></span>
+      <div class="apx-status-bar__actions">
+        <button class="apx-btn apx-btn--download" id="apx-download" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CSV
+        </button>
+        <button class="apx-btn apx-btn--reset" id="apx-reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="apx-loading" id="apx-loading" style="display:none">
+      <div class="apx-loading__bar"></div>
+      <span>Fetching data…</span>
+    </div>
+
+    <div class="apx-error" id="apx-error" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="apx-error-msg"></span>
+    </div>
+
+    <div class="apx-results" id="apx-results" style="display:none">
+
+      <div class="apx-results__tabs">
+        <button class="apx-rtab apx-rtab--active" data-tab="table">Table</button>
+        <button class="apx-rtab" data-tab="raw">Raw JSON</button>
+        <button class="apx-rtab" data-tab="headers">Headers</button>
+      </div>
+
+      <div class="apx-results__pane" id="apx-tab-table">
+        <div class="apx-table-wrap" id="apx-table-wrap"></div>
+      </div>
+
+      <div class="apx-results__pane" id="apx-tab-raw" style="display:none">
+        <pre class="apx-raw" id="apx-raw"></pre>
+      </div>
+
+      <div class="apx-results__pane" id="apx-tab-headers" style="display:none">
+        <table class="apx-table apx-table--headers" id="apx-headers-table">
+          <thead><tr><th>Header</th><th>Value</th></tr></thead>
+          <tbody id="apx-headers-body"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

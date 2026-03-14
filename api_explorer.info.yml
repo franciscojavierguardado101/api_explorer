@@ -1,0 +1,7 @@
+name: 'API Explorer'
+type: module
+description: 'A public API testing and data exploration tool. No login required.'
+core_version_requirement: ^11
+package: 'Francisco Universe'
+dependencies:
+  - drupal:node
